@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.folha.uol.com.br",
+  "query": "https://www1.folha.uol.com.br/mercado/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/folha/search?${params}`, {

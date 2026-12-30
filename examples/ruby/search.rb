@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/folha/search")
-uri.query = URI.encode_www_form('query' => 'https://www.folha.uol.com.br')
+uri.query = URI.encode_www_form('query' => 'https://www1.folha.uol.com.br/mercado/')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

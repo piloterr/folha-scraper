@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Folha de S.Paulo Scraper API by Piloterr – scrape Folha de S.Paulo data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=folha-scraper"><img src="images/banner.png" alt="Folha de S.Paulo Scraper API by Piloterr – scrape Folha de S.Paulo data as JSON" width="100%"></a>
 </p>
 
 # Folha de S.Paulo Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=folha-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Folha de S.Paulo Scraper API** lets you extract public data from Folha de S.Paulo as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Folha de S.Paulo Article API** — Read one Folha de S.Paulo story: headline, byline, timestamps, and paragraphs.
-- **Folha de S.Paulo Search API** — List Folha de S.Paulo stories from the front page, a section URL, or a keyword.
+- **Folha de S.Paulo Article API** — Read an article from Folha de S.Paulo, a Brazilian daily, by URL: headline, authors, date, image and paragraphs.
+- **Folha de S.Paulo Search API** — List headlines from Folha de S.Paulo, a Brazilian daily, from its front page, a section URL or a keyword, with links.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Folha de S.Paulo Article API](#folha-de-spaulo-article-api) | `/v2/folha/article` | 100 | Read one Folha de S.Paulo story |
-| [Folha de S.Paulo Search API](#folha-de-spaulo-search-api) | `/v2/folha/search` | 100 | List Folha de S.Paulo stories from the front page, a section URL, or a keyword. |
+| [Folha de S.Paulo Article API](#folha-de-spaulo-article-api) | `/v2/folha/article` | 100 | Read an article from Folha de S.Paulo, a Brazilian daily, by URL |
+| [Folha de S.Paulo Search API](#folha-de-spaulo-search-api) | `/v2/folha/search` | 100 | List headlines from Folha de S.Paulo, a Brazilian daily, from its front page, a section URL or a keyword, with links. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=folha-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Folha de S.Paulo Article API
 
-Read one Folha de S.Paulo story: headline, byline, timestamps, and paragraphs.
+Read an article from Folha de S.Paulo, a Brazilian daily, by URL: headline, authors, date, image and paragraphs.
 
 `GET | POST https://api.piloterr.com/v2/folha/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Folha de S.Paulo story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Folha de S.Paulo article URL from search. |
+| `query` | string | ✅ | URL of a Folha de S.Paulo article, for example one returned by the search endpoint. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/folha/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www1.folha.uol.com.br/blogs/o-mundo-e-uma-bola/2026/12/gremio-e-mirassol-manipulam-resultado-e-ficara-por-isso-mesmo.shtml",
+        "query": "https://www1.folha.uol.com.br/mundo/2026/12/eua-atacaram-cuba-com-cacas-avancados-e-32-bombas-guiadas.shtml",
     },
     timeout=120,
 )
@@ -92,7 +92,7 @@ type FolhaDeSPauloArticle = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www1.folha.uol.com.br/blogs/o-mundo-e-uma-bola/2026/12/gremio-e-mirassol-manipulam-resultado-e-ficara-por-isso-mesmo.shtml",
+  "query": "https://www1.folha.uol.com.br/mundo/2026/12/eua-atacaram-cuba-com-cacas-avancados-e-32-bombas-guiadas.shtml",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/folha/article?${params}`, {
@@ -113,7 +113,7 @@ POST https://api.piloterr.com/v2/folha/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www1.folha.uol.com.br/blogs/o-mundo-e-uma-bola/2026/12/gremio-e-mirassol-manipulam-resultado-e-ficara-por-isso-mesmo.shtml"}
+{"query": "https://www1.folha.uol.com.br/mundo/2026/12/eua-atacaram-cuba-com-cacas-avancados-e-32-bombas-guiadas.shtml"}
 ```
 </details>
 
@@ -123,18 +123,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www1.folha.uol.com.br/blogs/o-mundo-e-uma-bola/2026/12/gremio-e-mirassol-manipulam-resultado-e-ficara-por-isso-mesmo.shtml",
-  "title": "Grêmio e Mirassol manipulam resultado, e ficará por isso mesmo",
+  "url": "https://www1.folha.uol.com.br/mundo/2026/12/eua-atacaram-cuba-com-cacas-avancados-e-32-bombas-guiadas.shtml",
+  "title": "EUA atacaram Cuba com caças avançados e 32 bombas guiadas",
   "authors": [
     "example"
   ],
-  "image_url": "https://f.i.uol.com.br/fotografia/2026/12/06/17965453716b151b5b33a9f_1796545371_3x2_md.jpg",
+  "image_url": "https://f.i.uol.com.br/fotografia/2026/12/28/17984645176b3264059cb6b_1798464517_3x2_md.jpg",
   "paragraphs": [
-    "Gostaria de receber as principais notícias do Brasil e do mundo?",
-    "Acesse seus artigos salvos em Minha Folha , sua área personalizada"
+    "Os detalhes da operação são escassos, mas tudo aponta para uma ação pontual como o presidente Donald Trump tem vendido ao público. Ele af…",
+    "A configuração depende do tamanho da bomba e do perfil da missão: a furtividade do F-35 a radares é mais eficaz quando ele carrega armas …"
   ],
-  "description": "Dois times passam 20 minutos sem fazer absolutamente nada em campo; se isso não é combinação, não sei o que é",
-  "published_at": "2026-12-06T11:02:00Z"
+  "description": "Detalhes são escassos, mas sugerem ação pontual com F-35 contra defesas que remontam à Guerra Fria",
+  "published_at": "2026-12-28T10:30:00Z"
 }
 ```
 
@@ -142,17 +142,17 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article on folha.uol.com.br. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names of the people who signed the article. |
+| `image_url` | string | URL of the main image of the article. |
+| `paragraphs` | string[] | Text of the page, one string per paragraph, which can include site messages around the article. |
+| `description` | string | Standfirst summarising the article, in Portuguese. |
+| `published_at` | string | Publication date and time given by the page, in ISO 8601 format. |
 
 ## Folha de S.Paulo Search API
 
-List Folha de S.Paulo stories from the front page, a section URL, or a keyword.
+List headlines from Folha de S.Paulo, a Brazilian daily, from its front page, a section URL or a keyword, with links.
 
 `GET | POST https://api.piloterr.com/v2/folha/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -160,8 +160,8 @@ List Folha de S.Paulo stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Folha de S.Paulo URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Empty for the front page, a Folha de S.Paulo page URL, or a keyword matched against front page headlines. |
+| `page` | number | — | Page number, starting at 1, with up to 20 results each. |
 
 ### Python example
 
@@ -174,7 +174,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/folha/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.folha.uol.com.br",
+        "query": "https://www1.folha.uol.com.br/mercado/",
     },
     timeout=120,
 )
@@ -191,7 +191,6 @@ type FolhaDeSPauloSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -203,7 +202,7 @@ type FolhaDeSPauloSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.folha.uol.com.br",
+  "query": "https://www1.folha.uol.com.br/mercado/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/folha/search?${params}`, {
@@ -224,7 +223,7 @@ POST https://api.piloterr.com/v2/folha/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.folha.uol.com.br"}
+{"query": "https://www1.folha.uol.com.br/mercado/"}
 ```
 </details>
 
@@ -236,17 +235,20 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www1.folha.uol.com.br/blogs/o-mundo-e-uma-bola/2026/12/gremio-e-mirassol-manipulam-resultado-e-ficara-por-isso-mesmo.shtml",
-      "title": "Grêmio e Mirassol armaram placar e deveriam ser punidos",
-      "image_url": "https://f.i.uol.com.br/fotografia/2026/12/06/17965453716b151b5b33a9f_1796545371_3x2_md.jpg"
+      "url": "https://www1.folha.uol.com.br/mundo/2026/12/governo-lula-condena-ataque-dos-eua-contra-cuba-e-fala-em-flagrante-violacao-do-direito-inter…",
+      "title": "Governo Lula condena ataque: 'Flagrante violação do direito internacional'"
+    },
+    {
+      "url": "https://www1.folha.uol.com.br/mundo/2026/12/ataque-de-trump-a-cuba-desafia-lula-4.shtml",
+      "title": "Aposta previsível contra ditadura decadente desafia Lula 4"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 20,
-    "total_pages": 2,
-    "total_results": 40
+    "per_page": 3,
+    "total_pages": 1,
+    "total_results": 3
   }
 }
 ```
@@ -255,11 +257,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Headlines of this page: title, URL and, when the page shows one, image URL. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | Page number, results on this page, total results and pages read from the Folha page, and next, which is null here. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -293,7 +294,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Folha de S.Paulo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Folha de S.Paulo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=folha-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -309,11 +310,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/folha/article` **100**, `/v2/folha/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/folha/article` **100**, `/v2/folha/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=folha-scraper) for plans.
 
 ### What data does the Folha de S.Paulo API return?
 
-Each endpoint returns structured JSON: **Folha de S.Paulo Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `description`; **Folha de S.Paulo Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **Folha de S.Paulo Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `description`; **Folha de S.Paulo Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Folha de S.Paulo results?
 
@@ -352,20 +353,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=folha-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=folha-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=folha-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=folha-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Folha de S.Paulo is a trademark of its respective owner. This repository is not affiliated with or endorsed by Folha de S.Paulo. Examples are released under the MIT license.</sub>

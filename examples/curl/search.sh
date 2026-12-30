@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/folha/search" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.folha.uol.com.br
+  --data-urlencode query=https://www1.folha.uol.com.br/mercado/
